@@ -1,0 +1,11 @@
+[project]
+name = "memex"
+version = "0.1.0"
+description = "AI Second Brain — FastAPI backend (RAG note storage + chat)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.3",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.14.1",
+    "uvicorn[standard]>=0.49.0",
+]
