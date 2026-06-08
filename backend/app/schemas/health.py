@@ -13,3 +13,9 @@ class HealthResponse(BaseModel):
     status: str
     app_name: str
     version: str
+
+
+class DBHealthResponse(BaseModel):
+    """Kết quả kiểm tra kết nối database."""
+
+    database: str

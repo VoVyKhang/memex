@@ -4,8 +4,12 @@ version = "0.1.0"
 description = "AI Second Brain — FastAPI backend (RAG note storage + chat)"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.31.0",
     "fastapi>=0.136.3",
+    "greenlet>=3.5.1",
     "pydantic>=2.13.4",
     "pydantic-settings>=2.14.1",
+    "sqlalchemy>=2.0.50",
     "uvicorn[standard]>=0.49.0",
 ]

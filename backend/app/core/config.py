@@ -31,9 +31,9 @@ class Settings(BaseSettings):
     debug: bool = False
     version: str = "0.1.0"
 
-    # --- Database (task #4 sẽ dùng) ---
-    # Chưa bắt buộc nên để Optional/None; khi làm task DB sẽ đổi thành bắt buộc.
-    database_url: str | None = None
+    # --- Database ---
+    # Bắt buộc: thiếu trong .env là app báo lỗi ngay khi khởi động.
+    database_url: str
 
     # --- Redis (cache / queue) ---
     redis_url: str | None = None
