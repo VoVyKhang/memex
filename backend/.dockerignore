@@ -1,0 +1,10 @@
+# Những thứ KHÔNG copy vào image (cho nhẹ & an toàn).
+.venv
+__pycache__/
+*.pyc
+.env
+.git
+.gitignore
+.dockerignore
+Dockerfile
+README.md

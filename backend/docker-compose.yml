@@ -1,0 +1,64 @@
+# docker-compose.yml — khai báo các service (container) và cách chúng liên kết.
+# Chạy: docker compose up -d   (tạo & chạy nền)
+#       docker compose down     (dừng & xóa container, GIỮ volume/data)
+
+services:
+  # ---------- PostgreSQL (có sẵn pgvector cho AI sau này) ----------
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: memex_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: memex
+      POSTGRES_PASSWORD: memex
+      POSTGRES_DB: memex
+    ports:
+      # "máy thật:container" — dùng 5433 ở máy vì 5432 đã bị dự án khác chiếm.
+      # Bên trong container Postgres vẫn lắng nghe 5432.
+      - "5433:5432"
+    volumes:
+      # Lưu data ra volume 'pgdata' -> xóa container vẫn còn data
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Kiểm tra DB đã sẵn sàng nhận kết nối chưa (app sẽ đợi cái này)
+      test: ["CMD-SHELL", "pg_isready -U memex -d memex"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ---------- Redis (cache / queue cho Celery sau này) ----------
+  redis:
+    image: redis:7-alpine
+    container_name: memex_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ---------- App FastAPI ----------
+  app:
+    build: .                      # build từ Dockerfile trong thư mục này
+    container_name: memex_app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Bên trong mạng docker, app gọi DB qua hostname 'db' (= tên service),
+      # KHÔNG phải localhost. Tương tự redis qua hostname 'redis'.
+      DATABASE_URL: postgresql+asyncpg://memex:memex@db:5432/memex
+      REDIS_URL: redis://redis:6379/0
+      DEBUG: "true"
+    depends_on:
+      # Đợi db & redis "healthy" rồi mới khởi động app
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+# Khai báo volume để Docker quản lý vùng lưu data của Postgres
+volumes:
+  pgdata:

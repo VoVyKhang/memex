@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     # Chưa bắt buộc nên để Optional/None; khi làm task DB sẽ đổi thành bắt buộc.
     database_url: str | None = None
 
+    # --- Redis (cache / queue) ---
+    redis_url: str | None = None
+
     # --- Auth (task #5 sẽ dùng) ---
     jwt_secret: str | None = None
 
