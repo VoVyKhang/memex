@@ -38,8 +38,11 @@ class Settings(BaseSettings):
     # --- Redis (cache / queue) ---
     redis_url: str | None = None
 
-    # --- Auth (task #5 sẽ dùng) ---
-    jwt_secret: str | None = None
+    # --- Auth (JWT) ---
+    jwt_secret: str                              # bắt buộc: khóa ký token
+    jwt_algorithm: str = "HS256"                 # thuật toán ký
+    access_token_expire_minutes: int = 15        # access token sống 15 phút
+    refresh_token_expire_days: int = 7           # refresh token sống 7 ngày
 
     # --- AI (Sprint 3 sẽ dùng) ---
     groq_api_key: str | None = None

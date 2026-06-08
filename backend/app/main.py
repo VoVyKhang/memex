@@ -7,7 +7,7 @@ Uvicorn sẽ trỏ tới biến `app` ở đây: `uvicorn app.main:app`.
 from fastapi import FastAPI
 
 from app.core.config import settings
-from app.routers import health
+from app.routers import auth, health
 
 app = FastAPI(
     title=f"{settings.app_name} — AI Second Brain",
@@ -19,6 +19,7 @@ app = FastAPI(
 # Gắn router health vào app. Sau này mỗi feature (notes, auth, chat...) sẽ là
 # một router riêng và được include tương tự tại đây.
 app.include_router(health.router)
+app.include_router(auth.router)
 
 
 @app.get("/")
