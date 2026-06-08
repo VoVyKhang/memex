@@ -6,12 +6,14 @@ Uvicorn sẽ trỏ tới biến `app` ở đây: `uvicorn app.main:app`.
 
 from fastapi import FastAPI
 
+from app.core.config import settings
 from app.routers import health
 
 app = FastAPI(
-    title="memex — AI Second Brain",
+    title=f"{settings.app_name} — AI Second Brain",
     description="Backend cho AI Second Brain: lưu trữ note và chat RAG.",
-    version="0.1.0",
+    version=settings.version,
+    debug=settings.debug,
 )
 
 # Gắn router health vào app. Sau này mỗi feature (notes, auth, chat...) sẽ là

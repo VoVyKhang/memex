@@ -6,6 +6,7 @@ APIRouter cho phép tách route ra từng file rồi gắn vào app chính trong
 
 from fastapi import APIRouter
 
+from app.core.config import settings
 from app.schemas.health import HealthResponse
 
 router = APIRouter(tags=["health"])
@@ -17,5 +18,11 @@ async def health_check() -> HealthResponse:
 
     response_model=HealthResponse báo cho FastAPI: dữ liệu trả về phải khớp
     schema này, nếu không sẽ báo lỗi. Đây là cách FastAPI đảm bảo API "đúng hợp đồng".
+
+    Giá trị app_name/version lấy từ settings (config tập trung), không hardcode.
     """
-    return HealthResponse(status="ok", app_name="memex", version="0.1.0")
+    return HealthResponse(
+        status="ok",
+        app_name=settings.app_name,
+        version=settings.version,
+    )
