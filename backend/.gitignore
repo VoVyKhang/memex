@@ -12,6 +12,9 @@ wheels/
 # Environment variables (chứa secret — KHÔNG commit)
 .env
 
+# File người dùng upload (không commit)
+uploads/
+
 # IDE / OS
 .vscode/
 .idea/

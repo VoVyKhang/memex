@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 15        # access token sống 15 phút
     refresh_token_expire_days: int = 7           # refresh token sống 7 ngày
 
+    # --- File upload ---
+    upload_dir: str = "uploads"          # thư mục lưu file (tương đối với backend/)
+    max_upload_mb: int = 10              # giới hạn dung lượng mỗi file
+
     # --- AI (Sprint 3 sẽ dùng) ---
     groq_api_key: str | None = None
     gemini_api_key: str | None = None
